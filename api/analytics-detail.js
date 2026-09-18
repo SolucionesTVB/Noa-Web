@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     }
 
     const projectId = 'prj_HZ8Zbc6k7veuKwMZpwb3UC5gLfMa';
-    const since = req.query.since || '2026-07-05T00:00:00.000Z';
+    const since = req.query.since || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
     const until = req.query.until || new Date().toISOString();
 
     const headers = {
