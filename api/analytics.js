@@ -1,8 +1,13 @@
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+  const secret = process.env.NOA_ANALYTICS_ACCESS_KEY;
+  if (!secret) return res.status(503).json({ error: 'Analytics access not configured' });
+  if (req.headers['x-noa-analytics-key'] !== secret) return res.status(401).json({ error: 'Unauthorized' });
   try {
     const token = process.env.VERCEL_ANALYTICS_TOKEN;
     if (!token) {
-      return res.status(500).json({ error: 'VERCEL_ANALYTICS_TOKEN missing' });
+      return res.status(500).json({ error: 'Analytics temporarily unavailable' });
     }
 
     const projectId = 'prj_HZ8Zbc6k7veuKwMZpwb3UC5gLfMa';
@@ -15,8 +20,9 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json();
-    res.status(response.status).json(data);
+    if (!response.ok) return res.status(502).json({ error: 'Analytics temporarily unavailable' });
+    res.status(200).json(data);
   } catch (error) {
-    res.status(500).json({ error: error?.message || 'Unknown error' });
+    res.status(500).json({ error: 'Analytics temporarily unavailable' });
   }
 }
