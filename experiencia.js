@@ -118,6 +118,7 @@
     select(key);
     showProductCopy(key);
     outbound.classList.remove('fly','retract');
+    outbound.dataset.preview = key;
     outbound.dataset.active = key;
     outbound.style.setProperty('--x-angle','8deg');
     outbound.style.setProperty('--y-angle','-12deg');
@@ -126,7 +127,7 @@
     void projectile.offsetWidth;
     if (!reduced.matches) {
       outbound.classList.add('fly');
-      emergeTimer = setTimeout(finishEmerge,1460);
+      emergeTimer = setTimeout(finishEmerge,1980);
     }
   }
   function finishEmerge() {
@@ -141,7 +142,7 @@
     outbound.classList.remove('fly');
     outbound.classList.add('retract');
     if (reduced.matches) finishRetract();
-    else retractTimer = setTimeout(finishRetract,480);
+    else retractTimer = setTimeout(finishRetract,710);
   }
   function launch(key) {
     if (!products[key]) return;

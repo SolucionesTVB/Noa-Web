@@ -34,19 +34,19 @@
 .outbound.fly .projection-sparks i{animation:streak .7s var(--d) cubic-bezier(.13,.6,.4,1) both}
 @keyframes streak{from{transform:rotate(var(--r)) scaleX(.1);opacity:0}30%{opacity:.85}to{transform:rotate(var(--r)) scaleX(1.25);opacity:0}}
 .projectile{position:absolute;left:50%;top:50%;width:300px;height:252px;transform-style:preserve-3d;transform:translate(-50%,-50%) translate3d(var(--travel-x),var(--travel-y),var(--travel-z)) rotateX(var(--x-angle)) rotateY(var(--y-angle));will-change:transform}
-.outbound.fly .projectile{animation:emerge 1.36s cubic-bezier(.32,.12,.22,1) both}
+.outbound.fly .projectile{animation:emerge 1.85s linear both}
 @keyframes emerge{
-  0%{transform:translate(-50%,-50%) translate3d(14px,13px,-430px) rotateX(-9deg) rotateY(22deg) rotateZ(3deg);opacity:1}
-  18%{transform:translate(-50%,-50%) translate3d(7px,4px,-290px) rotateX(-5deg) rotateY(13deg) rotateZ(2deg);opacity:1}
-  38%{transform:translate(-50%,-50%) translate3d(0px,-3px,-25px) rotateX(0deg) rotateY(-3deg) rotateZ(0deg);opacity:1}
-  76%{transform:translate(-50%,-50%) translate3d(var(--peak-x),-38px,var(--peak-z)) rotateX(2deg) rotateY(-17deg) rotateZ(-6deg);opacity:1}
+  0%,24%{transform:var(--rest-position);opacity:1}
+  40%{transform:translate(-50%,-50%) translate3d(0px,2px,-105px) rotateX(3deg) rotateY(-5deg);opacity:1;animation-timing-function:cubic-bezier(.23,.72,.26,1)}
+  56%{transform:translate(-50%,-50%) translate3d(-9px,0px,45px) rotateX(3deg) rotateY(-8deg);opacity:1;animation-timing-function:cubic-bezier(.17,.66,.25,1)}
+  81%{transform:translate(-50%,-50%) translate3d(var(--peak-x),-38px,var(--peak-z)) rotateX(2deg) rotateY(-17deg) rotateZ(-6deg);opacity:1;animation-timing-function:cubic-bezier(.22,.65,.3,1)}
   100%{transform:translate(-50%,-50%) translate3d(var(--travel-x),var(--travel-y),var(--travel-z)) rotateX(var(--x-angle)) rotateY(var(--y-angle));opacity:1}
 }
-.outbound.retract .projectile{animation:retract .42s cubic-bezier(.4,0,.72,.55) both}
+.outbound.retract .projectile{animation:retract .65s cubic-bezier(.4,0,.72,.55) both}
 @keyframes retract{
   0%{transform:translate(-50%,-50%) translate3d(var(--travel-x),var(--travel-y),var(--travel-z)) rotateX(var(--x-angle)) rotateY(var(--y-angle));opacity:1}
-  55%{transform:translate(-50%,-50%) translate3d(0px,0px,-10px) rotateY(3deg);opacity:1}
-  100%{transform:translate(-50%,-50%) translate3d(14px,13px,-430px) rotateX(-9deg) rotateY(22deg);opacity:0}
+  48%{transform:translate(-50%,-50%) translate3d(0px,0px,10px) rotateY(3deg);opacity:1}
+  100%{transform:var(--rest-position);opacity:1}
 }
 .physical{position:absolute;inset:0;display:none;transform-style:preserve-3d}
 .outbound[data-active=cobros] .physical-coin,.outbound[data-active=expedientes] .physical-file,.outbound[data-active=leads] .physical-lead{display:block}
@@ -173,3 +173,29 @@
 @media(prefers-reduced-motion:reduce){.copy-enter{animation:none}}
 
 .outbound.fly .projection-sparks i{animation-delay:calc(var(--d) + 220ms)}
+
+/* El objeto existe dentro del escenario antes de atravesar su límite. */
+.outbound{--rest-position:translate(-50%,-50%) translate3d(0px,5px,-260px) rotateX(5deg) rotateY(-8deg);visibility:visible;clip-path:none}
+.outbound[data-preview]:not([data-active]){clip-path:inset(0 round 28px)}
+.outbound[data-preview]:not([data-active]) .projectile{transform:var(--rest-position);transition:none}
+.outbound[data-preview=cobros]:not([data-active]) .physical-coin,
+.outbound[data-preview=expedientes]:not([data-active]) .physical-file,
+.outbound[data-preview=redes]:not([data-active]) .physical-social,
+.outbound[data-preview=comparativos]:not([data-active]) .physical-compare,
+.outbound[data-preview=virtual]:not([data-active]) .physical-virtual{display:block}
+.portal:has(.outbound[data-preview]) .stage .scene{opacity:.16;transition:opacity .3s}
+.portal:has(.outbound[data-active]) .stage .scene{opacity:.35}
+.outbound.fly{animation:open-frame 1.85s linear both}
+@keyframes open-frame{
+  0%,51%{clip-path:inset(0 round 28px)}
+  58%{clip-path:inset(-30% -30% -30% -30% round 28px)}
+  75%,100%{clip-path:inset(-80% -100% -80% -100% round 28px)}
+}
+.outbound.retract{animation:close-frame .65s linear both}
+@keyframes close-frame{
+  0%,42%{clip-path:inset(-80% -100% -80% -100% round 28px)}
+  72%,100%{clip-path:inset(0 round 28px)}
+}
+.outbound.fly .projection-sparks i{animation-delay:calc(var(--d) + 720ms)}
+@media(max-width:600px){.outbound{--rest-position:translate(-50%,-50%) translate3d(0px,4px,-220px) rotateX(3deg) rotateY(-8deg)}.outbound[data-preview]:not([data-active]){clip-path:inset(0 round 20px)}}
+@media(prefers-reduced-motion:reduce){.outbound.fly,.outbound.retract{animation:none!important}.outbound[data-preview]:not([data-active]) .projectile{transform:var(--rest-position)}}
