@@ -65,6 +65,12 @@
     link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer ' + product.title + '.');
     link.setAttribute('aria-label', 'Consultar por ' + product.title);
     set('product-link-text','Consultar ' + product.title);
+    const detailLink = document.getElementById('product-detail-link');
+    if (detailLink) {
+      const detailPages = {"redes":"redes-sociales.html","cobros":"cobros-inteligentes.html","expedientes":"expedientes-inteligentes.html","comparativos":"comparativos.html","virtual":"corredor-virtual.html"};
+      detailLink.href = detailPages[key];
+      detailLink.setAttribute('aria-label','Conocer ' + product.title);
+    }
     if (!reduced.matches) {
       scene.classList.remove('change');
       void scene.offsetWidth;
@@ -139,4 +145,6 @@
     cancelAnimationFrame(frame);
     paint(elevation,angle);
   });
+  const initial = document.body.dataset.initialProduct;
+  if (initial && products[initial]) select(initial);
 })();
