@@ -13,11 +13,23 @@
       outcome: 'Tiempo liberado', icon: '▤',
       rows: [['Documentos','Información del cliente','Leer'],['Formulario','Completar campos','Validar'],['Expediente','Organizar PDF','Preparar']]
     },
-    leads: {
-      title: 'Lead Finder', back: 'Oportunidades',
-      description: 'Organice sus oportunidades comerciales y priorice los siguientes pasos para retomar conversaciones con potencial.',
-      outcome: 'Clientes por recuperar', icon: '↗',
-      rows: [['Oportunidades','Identificar contactos','Revisar'],['Próximo paso','Ordenar prioridades','Planear'],['Seguimiento','Retomar conversación','Acción']]
+    redes: {
+      title: 'Administración de redes sociales', back: 'Contenido original',
+      description: 'Administración y posicionamiento de redes sociales para corredores y agentes, con publicaciones originales adaptadas a la identidad profesional, calendario y seguimiento de resultados.',
+      outcome: 'Marca diferenciada', icon: '✦',
+      rows: [['Contenido original','Identidad del asesor','Crear'],['Calendario','Planificar publicaciones','Organizar'],['Resultados','Evaluar actividad','Medir']]
+    },
+    comparativos: {
+      title: 'Comparativos', back: 'Cotizaciones',
+      description: 'Herramienta de apoyo para analizar cotizaciones de seguros y contrastar primas, deducibles y coberturas. Consulte por disponibilidad.',
+      outcome: 'Decisiones fundamentadas', icon: '↔',
+      rows: [['Cotizaciones','Organizar opciones','Revisar'],['Coberturas y deducibles','Contrastar diferencias','Analizar'],['Primas','Apoyar el criterio profesional','Comparar']]
+    },
+    virtual: {
+      title: 'Corredor Virtual', back: 'Atención inicial',
+      description: 'Solución de apoyo al asesor para recibir consultas iniciales y recopilar información sobre necesidades de seguros. Consulte por disponibilidad.',
+      outcome: 'Atención apoyada', icon: '◇',
+      rows: [['Consulta inicial','Identificar necesidad','Recibir'],['Información','Reunir detalles','Organizar'],['Asesor','Continuidad profesional','Apoyar']]
     }
   };
   const stage = document.getElementById('stage');
