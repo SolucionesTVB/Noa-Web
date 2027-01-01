@@ -106,84 +106,113 @@
     delete hero.dataset.activeProduct;
     if (lastChoice && typeof lastChoice.focus === 'function') lastChoice.focus({preventScroll:true});
   }
-  let retractTimer = null;
-  let emergeTimer = null;
-  let nextKey = null;
-  let returnRequested = false;
-  function beginLaunch(key) {
-    clearTimeout(retractTimer);
-    clearTimeout(emergeTimer);
-    nextKey = null;
-    returnRequested = false;
-    select(key);
-    showProductCopy(key);
-    outbound.classList.remove('fly','retract');
-    outbound.dataset.preview = key;
-    outbound.dataset.active = key;
-    outbound.style.setProperty('--x-angle','8deg');
-    outbound.style.setProperty('--y-angle','-12deg');
-    stage.classList.add('projecting');
-    returnButton.hidden = false;
-    void projectile.offsetWidth;
-    if (!reduced.matches) {
-      outbound.classList.add('fly');
-      emergeTimer = setTimeout(finishEmerge,1980);
+  // One continuous foreground object; the copy and the backdrop are only updated after arrival.
+  let phase = 'idle', queued = null, current = null, animation = null;
+  let motionEnabled = true;
+  const motionButton = document.getElementById('motion-toggle');
+  const portal = document.getElementById('portal');
+  const pose = (x,y,scale,rx,ry) =>
+    'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0px) scale('+scale+') rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  const resting = () => pose(0,0,.28,4,-17);
+  function positions() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const mobile = w < 470;
+    return {
+      near: pose(mobile ? 0 : -w*.10, mobile ? -h*.10 : -16, mobile ? .94 : 1.03, 4,-9),
+      peak: pose(mobile ? 0 : -w*.25, mobile ? -h*.23 : -h*.13, mobile ? Math.min(1.55,w/235) : 2.05, 1,-5),
+      end: pose(mobile ? 0 : -w*.17, mobile ? -h*.045 : -22, mobile ? Math.min(1.19,w/245) : 1.42, 8,-12)
+    };
+  }
+  function place(value) { projectile.style.transform = value; }
+  function animateFlight(frames, duration, done) {
+    if (animation) animation.cancel();
+    if (!motionEnabled || typeof projectile.animate !== 'function') {
+      place(frames[frames.length-1].transform); done(); return;
     }
+    const run = projectile.animate(frames,{duration,fill:'forwards',easing:'linear'});
+    animation = run;
+    run.onfinish = () => {
+      if (animation !== run) return;
+      place(frames[frames.length-1].transform);
+      animation = null; run.cancel(); done();
+    };
   }
-  function finishEmerge() {
-    clearTimeout(emergeTimer);
-    if (!outbound.classList.contains('fly')) return;
-    outbound.classList.remove('fly');
-    if (nextKey || returnRequested) beginRetract();
+  function processQueue() {
+    if (!queued) return;
+    const action = queued; queued = null;
+    if (action === 'home') beginReturn(null);
+    else if (current) beginReturn(action);
+    else beginFlight(action);
   }
-  function beginRetract() {
-    if (!outbound.dataset.active || outbound.classList.contains('retract')) return;
-    clearTimeout(emergeTimer);
-    outbound.classList.remove('fly');
-    outbound.classList.add('retract');
-    if (reduced.matches) finishRetract();
-    else retractTimer = setTimeout(finishRetract,710);
+  function beginFlight(key) {
+    phase = 'flying';
+    // Prepare the chosen object deep in the same aperture. Do not swap the page yet.
+    outbound.dataset.preview = key;
+    delete outbound.dataset.active;
+    outbound.dataset.flight = 'inside';
+    portal.classList.add('in-flight');
+    place(resting());
+    if (compact.matches) stage.scrollIntoView({block:'center',behavior:'instant'});
+    const p = positions();
+    // The first 420ms deliberately show the object deep in the frame before it rushes forward.
+    // Explicit Web Animations are initiated by the visitor, not by CSS/global animation settings.
+    animateFlight([
+      {transform:resting(),offset:0},
+      {transform:resting(),offset:.20,easing:'cubic-bezier(.42,0,.85,.7)'},
+      {transform:pose(0,0,.48,5,-13),offset:.36,easing:'ease-in'},
+      {transform:p.near,offset:.52,easing:'cubic-bezier(.18,.7,.22,1)'},
+      {transform:p.peak,offset:.79,easing:'ease-out'},
+      {transform:p.end,offset:1}
+    ], 2100, () => {
+      outbound.dataset.active = key;
+      delete outbound.dataset.flight;
+      portal.classList.remove('in-flight');
+      stage.classList.add('projecting');
+      returnButton.hidden = false;
+      current = key;
+      select(key);
+      showProductCopy(key);
+      phase = 'idle';
+      processQueue();
+    });
+  }
+  function beginReturn(next) {
+    if (!current) { if (next) beginFlight(next); else restoreHome(); return; }
+    phase = 'returning';
+    outbound.dataset.flight = 'returning';
+    const p = positions();
+    animateFlight([
+      {transform:projectile.style.transform || p.end,offset:0,easing:'ease-in'},
+      {transform:p.near,offset:.40,easing:'ease-out'},
+      {transform:resting(),offset:1}
+    ], 780, () => {
+      delete outbound.dataset.active; delete outbound.dataset.flight;
+      stage.classList.remove('projecting'); returnButton.hidden = true;
+      current = null; phase = 'idle';
+      if (queued) { const q=queued; queued=null; if(q==='home') restoreHome(); else beginFlight(q); }
+      else if (next) beginFlight(next); else restoreHome();
+    });
   }
   function launch(key) {
     if (!products[key]) return;
-    if (!outbound.dataset.active) {
-      beginLaunch(key);
-      return;
-    }
-    nextKey = key;
-    returnRequested = false;
-    if (!outbound.classList.contains('fly')) beginRetract();
-  }
-  function finishRetract() {
-    clearTimeout(retractTimer);
-    if (!outbound.classList.contains('retract')) return;
-    outbound.classList.remove('fly','retract');
-    delete outbound.dataset.active;
-    if (nextKey) {
-      const key = nextKey;
-      beginLaunch(key);
-      return;
-    }
-    stage.classList.remove('projecting');
-    returnButton.hidden = true;
-    returnRequested = false;
-    restoreHome();
+    if (phase !== 'idle') { queued = key; return; }
+    if (current) beginReturn(key); else beginFlight(key);
   }
   function retract() {
-    if (!outbound.dataset.active) return;
-    nextKey = null;
-    returnRequested = true;
-    if (!outbound.classList.contains('fly')) beginRetract();
+    if (phase !== 'idle') { queued = 'home'; return; }
+    if (current) beginReturn(null);
   }
-  projectile.addEventListener('animationend', e => {
-    if (e.target !== projectile) return;
-    if (e.animationName === 'emerge') finishEmerge();
-    if (e.animationName === 'retract') finishRetract();
+  motionButton.addEventListener('click', () => {
+    motionEnabled = !motionEnabled;
+    motionButton.setAttribute('aria-pressed', String(motionEnabled));
+    motionButton.textContent = motionEnabled ? 'Movimiento 3D ✓' : 'Movimiento 3D —';
+    if (!motionEnabled && animation) animation.finish();
   });
+  place(resting());
   buttons.forEach(b => b.addEventListener('click', () => launch(b.dataset.choice)));
   returnButton.addEventListener('click',retract);
   backHome.addEventListener('click',retract);
-  document.getElementById('home-logo').addEventListener('click', () => { if (outbound.dataset.active) retract(); });
+  document.getElementById('home-logo').addEventListener('click', () => { retract(); });
   document.addEventListener('keydown',e => {if(e.key === 'Escape') retract();});
   let angle = -15;
   let elevation = 9;
@@ -195,9 +224,9 @@
     angle = angle === -15 ? 18 : angle === 18 ? 0 : -15;
     elevation = angle === 0 ? 0 : 9;
     paint(elevation, angle);
-    if (outbound.dataset.active) {
-      outbound.style.setProperty('--x-angle',elevation+'deg');
-      outbound.style.setProperty('--y-angle',angle+'deg');
+    if (current && phase === 'idle') {
+      const w=stage.clientWidth, h=stage.clientHeight, mobile=w<470;
+      place(pose(mobile?0:-w*.17,mobile?-h*.045:-22,mobile?Math.min(1.19,w/245):1.42,elevation,angle));
     }
   });
   let frame = 0;

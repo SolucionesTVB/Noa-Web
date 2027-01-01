@@ -199,3 +199,22 @@
 .outbound.fly .projection-sparks i{animation-delay:calc(var(--d) + 720ms)}
 @media(max-width:600px){.outbound{--rest-position:translate(-50%,-50%) translate3d(0px,4px,-220px) rotateX(3deg) rotateY(-8deg)}.outbound[data-preview]:not([data-active]){clip-path:inset(0 round 20px)}}
 @media(prefers-reduced-motion:reduce){.outbound.fly,.outbound.retract{animation:none!important}.outbound[data-preview]:not([data-active]) .projectile{transform:var(--rest-position)}}
+
+/* Cinematic projection: the backdrop stays still while the same foreground object travels. */
+.outbound{perspective:900px;perspective-origin:50% 50%;clip-path:none!important;visibility:visible}
+.outbound .projectile{transform:translate(-50%,-50%) translate3d(0,0,0) scale(.28) rotateX(4deg) rotateY(-17deg);transition:none!important;animation:none!important;transform-origin:50% 50%}
+.outbound[data-flight] .physical{display:none}
+.outbound[data-flight][data-preview=cobros] .physical-coin,
+.outbound[data-flight][data-preview=expedientes] .physical-file,
+.outbound[data-flight][data-preview=redes] .physical-social,
+.outbound[data-flight][data-preview=comparativos] .physical-compare,
+.outbound[data-flight][data-preview=virtual] .physical-virtual{display:block}
+.outbound[data-flight] .projection-shadow{opacity:.75}
+.portal.in-flight .stage .scene{opacity:.16;animation:none!important}
+.stage::after{content:"";position:absolute;inset:9% 5%;border-radius:18px;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 16%,rgba(var(--stage-rgb),.13) 16.3% 16.7%,transparent 17% 24%);mask-image:radial-gradient(ellipse,black 10%,transparent 80%);opacity:.65;z-index:0}
+.portal.in-flight .stage{box-shadow:0 26px 64px #17291a22,inset 0 0 0 2px rgba(var(--stage-rgb),.45)}
+.stage-actions{flex-wrap:wrap;justify-content:flex-end}
+#motion-toggle{font-size:10px;white-space:nowrap;min-height:32px;padding:6px 10px}
+#motion-toggle[aria-pressed=false]{opacity:.7}
+@media(max-width:900px){.hero.product-open .experience,.hero.product-open .copy{grid-row:auto}}
+@media(max-width:600px){.stage-top>span{font-size:8px;letter-spacing:.06em}.stage-top{gap:4px}.stage-actions{gap:3px}#motion-toggle{font-size:9px;padding:5px 7px;min-height:30px}}
