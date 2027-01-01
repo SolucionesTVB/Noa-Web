@@ -1,0 +1,86 @@
+(() => {
+  'use strict';
+  const products = {
+    cobros: {
+      title: 'Cobros Inteligentes', back: 'Cartera',
+      description: 'Organice pagos, recordatorios y pendientes de su cartera antes de que se conviertan en problemas.',
+      outcome: 'Dinero protegido', icon: '✓',
+      rows: [['Pagos pendientes','Priorizar cartera','Revisar'],['Recordatorio','Seguimiento oportuno','Preparar'],['Pago registrado','Control operativo','Listo']]
+    },
+    expedientes: {
+      title: 'Expedientes Inteligentes', back: 'Documentos',
+      description: 'Lea los documentos del cliente, complete formularios, identifique faltantes y reúna el expediente en un PDF listo para enviar.',
+      outcome: 'Tiempo liberado', icon: '▤',
+      rows: [['Documentos','Información del cliente','Leer'],['Formulario','Completar campos','Validar'],['Expediente','Organizar PDF','Preparar']]
+    },
+    leads: {
+      title: 'Lead Finder', back: 'Oportunidades',
+      description: 'Organice sus oportunidades comerciales y priorice los siguientes pasos para retomar conversaciones con potencial.',
+      outcome: 'Clientes por recuperar', icon: '↗',
+      rows: [['Oportunidades','Identificar contactos','Revisar'],['Próximo paso','Ordenar prioridades','Planear'],['Seguimiento','Retomar conversación','Acción']]
+    }
+  };
+  const stage = document.getElementById('stage');
+  const scene = document.getElementById('scene');
+  const buttons = [...document.querySelectorAll('[data-choice]')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(pointer: fine)');
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  function select(key) {
+    const product = products[key];
+    if (!product) return;
+    stage.dataset.product = key;
+    buttons.forEach(b => {
+      const current = b.dataset.choice === key;
+      b.setAttribute('aria-pressed', String(current));
+      b.classList.toggle('active', current);
+    });
+    set('back-title', product.back);
+    set('panel-title', product.title);
+    set('float-title', product.outcome);
+    set('float-icon', product.icon);
+    set('product-heading', product.title);
+    set('product-desc', product.description);
+    const rows = document.querySelectorAll('#panel-body .row');
+    product.rows.forEach((r,i) => {
+      rows[i].querySelector('b').textContent = r[0];
+      rows[i].querySelector('small').textContent = r[1];
+      const tag = rows[i].querySelector('.tag');
+      tag.textContent = r[2];
+      tag.classList.toggle('checked', key === 'cobros' && i === 2);
+    });
+    const link = document.getElementById('product-link');
+    link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer ' + product.title + '.');
+    link.setAttribute('aria-label', 'Consultar por ' + product.title);
+    if (!reduced.matches) {
+      scene.classList.remove('change');
+      void scene.offsetWidth;
+      scene.classList.add('change');
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.choice)));
+  let angle = -15;
+  let elevation = 9;
+  const paint = (x,y) => {
+    scene.style.setProperty('--rx', x + 'deg');
+    scene.style.setProperty('--ry', y + 'deg');
+  };
+  document.getElementById('rotate').addEventListener('click', () => {
+    angle = angle === -15 ? 18 : angle === 18 ? 0 : -15;
+    elevation = angle === 0 ? 0 : 9;
+    paint(elevation, angle);
+  });
+  let frame = 0;
+  stage.addEventListener('pointermove', e => {
+    if (reduced.matches || !fine.matches || e.target.closest('button')) return;
+    const rect = stage.getBoundingClientRect();
+    const x = (e.clientY - rect.top) / rect.height - .5;
+    const y = (e.clientX - rect.left) / rect.width - .5;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => paint(elevation - x * 15, angle + y * 24));
+  });
+  stage.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(frame);
+    paint(elevation,angle);
+  });
+})();
