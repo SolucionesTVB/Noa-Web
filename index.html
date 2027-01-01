@@ -27,8 +27,9 @@
         <div class="mini"><span>01</span><span>Cobros</span><span>02</span><span>Expedientes</span><span>03</span><span>Oportunidades</span></div>
       </div>
       <div class="experience" id="productos" tabindex="-1">
+        <div class="portal" id="portal">
         <div class="stage" id="stage" data-product="cobros">
-          <div class="stage-top"><span><i></i> NOA EN ACCIÓN</span><button class="rotate" type="button" id="rotate" aria-label="Cambiar perspectiva tridimensional">Girar <b>↻</b></button></div>
+          <div class="stage-top"><span><i></i> NOA EN ACCIÓN</span><div class="stage-actions"><button class="rotate" type="button" id="rotate" aria-label="Cambiar perspectiva tridimensional">Girar <b>↻</b></button><button class="rotate return-object" type="button" id="return-object" hidden>Volver <b>↙</b></button></div></div>
           <div class="space" id="space" aria-hidden="true">
             <div class="grid-floor"></div><div class="halo halo-one"></div><div class="halo halo-two"></div>
             <div class="scene" id="scene">
@@ -49,7 +50,35 @@
             </div>
             <div class="coordinates"><span>+</span><span>+</span><span>+</span><span>+</span></div>
           </div>
-          <div class="stage-bottom"><span>Visualización conceptual · sin datos de clientes</span><span class="hint">Mueva el cursor o use Girar</span></div>
+          <div class="stage-bottom"><span>Visualización conceptual · sin datos de clientes</span><span class="hint">Seleccione un producto para activarlo</span></div>
+        </div>
+        <div class="outbound" id="outbound" aria-hidden="true">
+          <div class="projection-shadow"></div>
+          <div class="projection-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="projectile" id="projectile">
+            <div class="physical physical-coin">
+              <div class="coin-shadow"></div>
+              <div class="coin coin-back"><div class="coin-face">₡</div></div>
+              <div class="coin coin-front"><div class="coin-face"><b>₡</b><span></span></div></div>
+              <div class="coin coin-side"><div class="coin-face">✓</div></div>
+              <div class="object-label"><span>COBROS INTELIGENTES</span><strong>Dinero protegido</strong></div>
+            </div>
+            <div class="physical physical-file">
+              <div class="file-body"></div>
+              <div class="file-sheet sheet-back"><i></i><i></i><i></i></div>
+              <div class="file-sheet sheet-mid"><i></i><i></i><i></i></div>
+              <div class="file-sheet sheet-front"><div class="sheet-mark">✓</div><i></i><i></i><i></i></div>
+              <div class="file-cover"><div class="cover-mark"></div></div>
+              <div class="object-label"><span>EXPEDIENTES INTELIGENTES</span><strong>Tiempo liberado</strong></div>
+            </div>
+            <div class="physical physical-lead">
+              <div class="radar-base"></div>
+              <div class="radar-glass"><div class="radar-ring ring-1"></div><div class="radar-ring ring-2"></div><div class="radar-ring ring-3"></div><div class="radar-sweep"></div><i class="radar-point p1"></i><i class="radar-point p2"></i><i class="radar-point p3"></i><div class="radar-center"></div></div>
+              <div class="radar-node"><span></span></div>
+              <div class="object-label"><span>LEAD FINDER</span><strong>Oportunidades visibles</strong></div>
+            </div>
+          </div>
+        </div>
         </div>
         <div class="product-controls" role="group" aria-label="Elija un producto para explorar">
           <button type="button" class="product active" data-choice="cobros" aria-pressed="true"><span class="mini-icon">◉</span><span>Cobros<small>Inteligentes</small></span></button>
@@ -78,22 +107,5 @@
     </section>
   </main>
   <footer class="shell footer"><a href="#inicio"><img src="assets/NOA_LOGO_OFICIAL_UNICO.png" alt="NOA" width="595" height="222"></a><span>Costa Rica · NOA</span><a href="servicios.html">Todas las soluciones</a><a href="tecnologia.html">Tecnología</a><a href="https://wa.me/50660457989">WhatsApp</a></footer>
-  <dialog class="immersive" id="immersive" aria-labelledby="immersive-title">
-    <div class="immersive-top">
-      <div><span class="immersive-kicker"><i></i> NOA EN ACCIÓN</span><h2 id="immersive-title">Cobros Inteligentes</h2></div>
-      <button class="immersive-close" id="immersive-close" type="button" aria-label="Cerrar experiencia">Cerrar <span aria-hidden="true">×</span></button>
-    </div>
-    <div class="immersive-visual" id="immersive-visual" aria-hidden="true">
-      <div class="immersive-aura"></div>
-      <div class="immersive-grid"></div>
-    </div>
-    <div class="immersive-footer">
-      <div class="immersive-copy"><p id="immersive-desc"></p><small>Visualización conceptual · sin datos de clientes</small></div>
-      <div class="immersive-actions">
-        <button type="button" id="immersive-rotate" class="immersive-turn">Girar <span aria-hidden="true">↻</span></button>
-        <a id="immersive-link" href="https://wa.me/50660457989" target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>

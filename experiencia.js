@@ -58,76 +58,72 @@
       scene.classList.add('change');
     }
   }
-  const immersive = document.getElementById('immersive');
-  const visual = document.getElementById('immersive-visual');
-  const originalParent = scene.parentNode;
-  const originalNext = scene.nextSibling;
-  const closeButton = document.getElementById('immersive-close');
-  let opener = null;
-  let flight = null;
-  function openProduct(key, button) {
-    const product = products[key];
-    if (!product) return;
+  const outbound = document.getElementById('outbound');
+  const projectile = document.getElementById('projectile');
+  const returnButton = document.getElementById('return-object');
+  let retractTimer = null;
+  function launch(key) {
+    if (!products[key]) return;
+    clearTimeout(retractTimer);
     select(key);
-    if (!immersive || typeof immersive.showModal !== 'function') return;
-    opener = button;
-    const from = scene.getBoundingClientRect();
-    immersive.dataset.product = key;
-    set('immersive-title', product.title);
-    set('immersive-desc', product.description);
-    document.getElementById('immersive-link').href = document.getElementById('product-link').href;
-    scene.classList.remove('change');
-    visual.appendChild(scene);
-    immersive.showModal();
-    const to = scene.getBoundingClientRect();
-    if (!reduced.matches && typeof visual.animate === 'function' && to.width > 0) {
-      const dx = from.left + from.width/2 - to.left - to.width/2;
-      const dy = from.top + from.height/2 - to.top - to.height/2;
-      const scale = Math.max(.25,Math.min(1,from.width / to.width));
-      flight = visual.animate([
-        {transform: 'translate('+dx+'px,'+dy+'px) scale('+scale+')', opacity: .95},
-        {transform: 'translate(0,0) scale(1.065)', opacity: 1, offset: .78},
-        {transform: 'translate(0,0) scale(1)', opacity: 1}
-      ], {duration: 850, easing: 'cubic-bezier(.2,.76,.18,1)', fill: 'none'});
-    }
-    closeButton.focus({preventScroll:true});
+    outbound.classList.remove('fly','retract');
+    outbound.dataset.active = key;
+    outbound.style.setProperty('--x-angle','8deg');
+    outbound.style.setProperty('--y-angle','-12deg');
+    stage.classList.add('projecting');
+    returnButton.hidden = false;
+    void projectile.offsetWidth;
+    if (!reduced.matches) outbound.classList.add('fly');
   }
-  buttons.forEach(b => b.addEventListener('click', () => openProduct(b.dataset.choice,b)));
-  closeButton.addEventListener('click', () => immersive.close());
-  immersive.addEventListener('click', e => { if (e.target === immersive) immersive.close(); });
-  immersive.addEventListener('close', () => {
-    if (flight) { flight.cancel(); flight = null; }
-    originalParent.insertBefore(scene,originalNext);
-    if (opener) opener.focus({preventScroll:true});
+  function finishRetract() {
+    clearTimeout(retractTimer);
+    if (!outbound.classList.contains('retract') && !reduced.matches) return;
+    outbound.classList.remove('fly','retract');
+    delete outbound.dataset.active;
+    stage.classList.remove('projecting');
+    returnButton.hidden = true;
+  }
+  function retract() {
+    if (!outbound.dataset.active) return;
+    outbound.classList.remove('fly');
+    outbound.classList.add('retract');
+    if (reduced.matches) finishRetract();
+    else retractTimer = setTimeout(finishRetract,520);
+  }
+  projectile.addEventListener('animationend', e => {
+    if (e.target !== projectile) return;
+    if (e.animationName === 'emerge') outbound.classList.remove('fly');
+    if (e.animationName === 'retract') finishRetract();
   });
+  buttons.forEach(b => b.addEventListener('click', () => launch(b.dataset.choice)));
+  returnButton.addEventListener('click',retract);
+  document.addEventListener('keydown',e => {if(e.key === 'Escape') retract();});
   let angle = -15;
   let elevation = 9;
   const paint = (x,y) => {
     scene.style.setProperty('--rx', x + 'deg');
     scene.style.setProperty('--ry', y + 'deg');
   };
-  function rotate() {
+  document.getElementById('rotate').addEventListener('click', () => {
     angle = angle === -15 ? 18 : angle === 18 ? 0 : -15;
     elevation = angle === 0 ? 0 : 9;
     paint(elevation, angle);
-  }
-  document.getElementById('rotate').addEventListener('click',rotate);
-  document.getElementById('immersive-rotate').addEventListener('click',rotate);
+    if (outbound.dataset.active) {
+      outbound.style.setProperty('--x-angle',elevation+'deg');
+      outbound.style.setProperty('--y-angle',angle+'deg');
+    }
+  });
   let frame = 0;
-  function tilt(e) {
+  stage.addEventListener('pointermove', e => {
     if (reduced.matches || !fine.matches || e.target.closest('button')) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
     const x = (e.clientY - rect.top) / rect.height - .5;
     const y = (e.clientX - rect.left) / rect.width - .5;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => paint(elevation - x * 15, angle + y * 24));
-  }
-  function resetTilt() {
+  });
+  stage.addEventListener('pointerleave', () => {
     cancelAnimationFrame(frame);
     paint(elevation,angle);
-  }
-  for (const surface of [stage,visual]) {
-    surface.addEventListener('pointermove',tilt);
-    surface.addEventListener('pointerleave',resetTilt);
-  }
+  });
 })();
