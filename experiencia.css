@@ -139,3 +139,28 @@
 @media(max-width:900px){.detail-page .hero{padding-top:32px;gap:33px;min-height:0}.detail-page .hero h1{font-size:clamp(47px,9.5vw,72px)}.detail-page .stage{min-height:450px}}
 @media(max-width:600px){.detail-page .hero h1{font-size:clamp(43px,11vw,58px)}.detail-page .hero{padding:24px 0 32px}.detail-page .stage{min-height:355px}.detail-page .detail-activate{font-size:14px}.product-info{gap:8px}.product-info .product-detail-link{font-size:12px}.detail-workflow article:not(:last-child) .step-mark::after{height:42px}}
 @media(max-width:380px){.detail-page .stage{min-height:330px}}
+
+/* Una portada, cinco estados. El contenido cambia al tocar la ficha 3D. */
+#home-copy[hidden],#selected-copy[hidden],.selected-product[hidden]{display:none!important}
+.hero.product-open{--detail-accent:#e1eee0;align-items:center}
+.hero[data-active-product=redes]{--detail-accent:#f5e1e3}
+.hero[data-active-product=expedientes]{--detail-accent:#dceff2}
+.hero[data-active-product=comparativos]{--detail-accent:#eee5c5}
+.hero[data-active-product=virtual]{--detail-accent:#e6e1f5}
+.inline-detail{max-width:100%;padding-right:clamp(12px,3vw,50px)}
+.inline-detail .back-to-products{border:0;background:none;padding:8px 0;text-align:left;font:inherit;font-size:13px;font-weight:650;cursor:pointer;margin-bottom:14px}
+.inline-detail .back-to-products:focus-visible{outline-offset:5px}
+.inline-detail .eyebrow{font-size:10px;line-height:1.3;margin:4px 0 0}
+.hero.product-open .copy{padding-bottom:0}
+.hero.product-open .copy h1{font-size:clamp(43px,5.1vw,73px);line-height:1.01;letter-spacing:-.065em;margin:22px 0 18px;overflow-wrap:normal}
+.hero.product-open .intro{font-size:clamp(15px,1.35vw,18px);margin:0 0 22px;line-height:1.6}
+.hero.product-open .detail-workflow{gap:14px}
+.hero.product-open .detail-workflow h2{font-size:14px;line-height:1.35}
+.hero.product-open .detail-workflow p{font-size:13px;line-height:1.4}
+.hero.product-open .detail-note{max-width:390px;margin-top:21px}
+.copy-enter{animation:copy-appear .36s ease-out both}
+@keyframes copy-appear{from{opacity:.05;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.product-info{justify-content:flex-end}
+@media(max-width:900px){.hero.product-open .experience{grid-row:1}.hero.product-open .copy{grid-row:2}.hero.product-open .inline-detail{padding-right:0}.hero.product-open .copy h1{font-size:clamp(44px,9vw,72px)}.hero.product-open{gap:28px}.stage{scroll-margin-top:12px}}
+@media(max-width:600px){.hero.product-open .copy h1{font-size:clamp(40px,10vw,54px)}.hero.product-open .inline-detail{padding-inline:1px}.hero.product-open .detail-workflow{gap:12px}.hero.product-open .detail-note{margin-top:17px}.hero.product-open .intro{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.copy-enter{animation:none}}

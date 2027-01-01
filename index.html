@@ -12,7 +12,7 @@
 <body>
   <header class="top" id="inicio">
     <div class="shell nav">
-      <a class="logo" href="#inicio" aria-label="NOA, inicio"><img src="assets/NOA_LOGO_OFICIAL_UNICO.png" alt="NOA" width="595" height="222"></a>
+      <a id="home-logo" class="logo" href="#inicio" aria-label="NOA, inicio"><img src="assets/NOA_LOGO_OFICIAL_UNICO.png" alt="NOA" width="595" height="222"></a>
       <nav aria-label="Principal"><a href="#experiencia">Productos</a><a href="tecnologia.html">Tecnología</a><a href="nosotros.html">Sobre NOA</a></nav>
       <a class="contact" href="https://wa.me/50660457989?text=Hola%20NOA%2C%20quiero%20conocer%20sus%20soluciones." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
@@ -20,10 +20,75 @@
   <main>
     <section class="hero shell" id="experiencia">
       <div class="copy">
+        <div id="home-copy">
         <p class="eyebrow"><span></span> INTELIGENCIA APLICADA A SEGUROS</p>
         <h1>Menos rutina.<br>Más <em>acción.</em></h1>
         <p class="intro">Su trabajo no es perseguir información. Es asesorar. NOA transforma la operación diaria del asesor de seguros en acciones claras.</p>
         <a class="main-action" href="#productos">Explore las soluciones <span aria-hidden="true">↓</span></a>
+      </div>
+        <div id="selected-copy" class="detail-copy inline-detail" hidden>
+          <button type="button" id="back-to-home" class="back-to-products"><span aria-hidden="true">←</span> Volver al inicio</button>
+          <section class="selected-product" data-product-copy="redes" hidden>
+        <p class="eyebrow"><span></span> ADMINISTRACIÓN DE REDES SOCIALES</p>
+        <h1>Una marca que <em>sí se distingue.</em></h1>
+        <p class="intro">Publicaciones originales para corredores y agentes de seguros. Estrategia, arte y texto creados alrededor de su identidad profesional, sin plantillas genéricas de IA.</p>
+        <div class="detail-workflow" aria-label="Cómo ayuda el producto">
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Identidad propia</h2><p>Temas y piezas adaptados al asesor, su público y su marca.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Contenido con intención</h2><p>Calendario, textos y artes originales; cada publicación tiene un objetivo.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Seguimiento</h2><p>Revisamos el comportamiento del contenido para orientar la estrategia.</p></div></article>
+        </div>
+        <p class="detail-note">El servicio busca posicionamiento y confianza; no promete una cantidad de prospectos.</p>
+      </section>
+        
+<section class="selected-product" data-product-copy="cobros" hidden>
+        <p class="eyebrow"><span></span> COBROS INTELIGENTES</p>
+        <h1>Más control.<br><em>Menos pendientes.</em></h1>
+        <p class="intro">Ordene la cartera de seguros, identifique vencimientos y dé continuidad a pagos y recordatorios desde una operación más clara.</p>
+        <div class="detail-workflow" aria-label="Cómo ayuda el producto">
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Cartera al día</h2><p>Visualice los pagos y las obligaciones que necesitan atención.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Seguimiento oportuno</h2><p>Organice recordatorios y acciones antes de los vencimientos.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Control operativo</h2><p>Registre el avance de cada gestión y los pagos recibidos.</p></div></article>
+        </div>
+        <p class="detail-note">El valor depende del proceso y de la información de cada cartera.</p>
+      </section>
+        
+<section class="selected-product" data-product-copy="expedientes" hidden>
+        <p class="eyebrow"><span></span> EXPEDIENTES INTELIGENTES</p>
+        <h1>Un expediente.<br><em>Menos digitación.</em></h1>
+        <p class="intro">La información del cliente llega una vez y se aprovecha para preparar formularios, identificar faltantes y organizar el expediente en PDF.</p>
+        <div class="detail-workflow" aria-label="Cómo ayuda el producto">
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Lectura documental</h2><p>Extrae información de los documentos aportados.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Formularios</h2><p>Completa campos y señala datos que necesitan revisión.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>PDF organizado</h2><p>Agrupa el expediente para que el asesor lo revise y envíe.</p></div></article>
+        </div>
+        <p class="detail-note">La revisión del asesor sigue siendo necesaria; no incluye colocación de firmas.</p>
+      </section>
+        
+<section class="selected-product" data-product-copy="comparativos" hidden>
+        <p class="eyebrow"><span></span> COMPARATIVOS</p>
+        <h1>Compare mejor.<br><em>Asesore con criterio.</em></h1>
+        <p class="intro">Analice alternativas de seguros con una lectura ordenada de primas, deducibles y coberturas, para respaldar el criterio profesional.</p>
+        <div class="detail-workflow" aria-label="Cómo ayuda el producto">
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Cotizaciones</h2><p>Organice las opciones disponibles para el cliente.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Diferencias</h2><p>Contraste los elementos relevantes de cada propuesta.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Criterio del asesor</h2><p>Revise los datos y fundamente la recomendación final.</p></div></article>
+        </div>
+        <p class="detail-note">Consulte disponibilidad. No sustituye las condiciones oficiales de la aseguradora ni el criterio del asesor.</p>
+      </section>
+        
+<section class="selected-product" data-product-copy="virtual" hidden>
+        <p class="eyebrow"><span></span> CORREDOR VIRTUAL</p>
+        <h1>Una primera atención.<br><em>Más ordenada.</em></h1>
+        <p class="intro">Apoyo inteligente para atender consultas iniciales sobre seguros y organizar la información que el asesor necesita para continuar la conversación.</p>
+        <div class="detail-workflow" aria-label="Cómo ayuda el producto">
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Consulta</h2><p>Identifique la necesidad inicial del visitante.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Información</h2><p>Reúna los detalles relevantes para orientar la siguiente gestión.</p></div></article>
+          <article><span class="step-mark" aria-hidden="true"></span><div><h2>Asesoría humana</h2><p>El profesional conserva la responsabilidad de la atención y recomendación.</p></div></article>
+        </div>
+        <p class="detail-note">Consulte disponibilidad. NOA no vende seguros ni sustituye al corredor o agente.</p>
+      </section>
+        
+        </div>
       </div>
       <div class="experience" id="productos" tabindex="-1">
         <div class="portal" id="portal">
@@ -100,7 +165,6 @@
         </div>
         <div class="product-info" aria-live="polite">
           <div class="sr-only"><h2 id="product-heading">Cobros Inteligentes</h2><p id="product-desc">Controle su cartera, prepare avisos de vencimiento y dé seguimiento a los pagos.</p></div>
-          <a class="product-detail-link" id="product-detail-link" href="cobros-inteligentes.html">Conocer producto <span aria-hidden="true">↗</span></a>
           <a id="product-link" href="https://wa.me/50660457989?text=Hola%20NOA%2C%20quiero%20conocer%20Cobros%20Inteligentes." target="_blank" rel="noopener" aria-label="Consultar por Cobros Inteligentes"><span id="product-link-text">Consultar Cobros Inteligentes</span> <span aria-hidden="true">↗</span></a>
         </div>
         <noscript><p>Consulte por administración de redes sociales, Cobros Inteligentes, Expedientes Inteligentes, Comparativos y Corredor Virtual.</p></noscript>

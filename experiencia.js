@@ -65,12 +65,6 @@
     link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer ' + product.title + '.');
     link.setAttribute('aria-label', 'Consultar por ' + product.title);
     set('product-link-text','Consultar ' + product.title);
-    const detailLink = document.getElementById('product-detail-link');
-    if (detailLink) {
-      const detailPages = {"redes":"redes-sociales.html","cobros":"cobros-inteligentes.html","expedientes":"expedientes-inteligentes.html","comparativos":"comparativos.html","virtual":"corredor-virtual.html"};
-      detailLink.href = detailPages[key];
-      detailLink.setAttribute('aria-label','Conocer ' + product.title);
-    }
     if (!reduced.matches) {
       scene.classList.remove('change');
       void scene.offsetWidth;
@@ -80,11 +74,44 @@
   const outbound = document.getElementById('outbound');
   const projectile = document.getElementById('projectile');
   const returnButton = document.getElementById('return-object');
+  const hero = document.getElementById('experiencia');
+  const homeCopy = document.getElementById('home-copy');
+  const selectedCopy = document.getElementById('selected-copy');
+  const copies = [...document.querySelectorAll('[data-product-copy]')];
+  const backHome = document.getElementById('back-to-home');
+  const compact = window.matchMedia('(max-width:900px)');
+  let lastChoice = null;
+  function showProductCopy(key) {
+    lastChoice = buttons.find(b => b.dataset.choice === key) || null;
+    homeCopy.hidden = true;
+    selectedCopy.hidden = false;
+    copies.forEach(item => { item.hidden = item.dataset.productCopy !== key; });
+    hero.classList.add('product-open');
+    hero.dataset.activeProduct = key;
+    if (!reduced.matches) {
+      selectedCopy.classList.remove('copy-enter');
+      void selectedCopy.offsetWidth;
+      selectedCopy.classList.add('copy-enter');
+    }
+    if (compact.matches) {
+      const rect = stage.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) stage.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function restoreHome() {
+    homeCopy.hidden = false;
+    selectedCopy.hidden = true;
+    copies.forEach(item => { item.hidden = true; });
+    hero.classList.remove('product-open');
+    delete hero.dataset.activeProduct;
+    if (lastChoice && typeof lastChoice.focus === 'function') lastChoice.focus({preventScroll:true});
+  }
   let retractTimer = null;
   function launch(key) {
     if (!products[key]) return;
     clearTimeout(retractTimer);
     select(key);
+    showProductCopy(key);
     outbound.classList.remove('fly','retract');
     outbound.dataset.active = key;
     outbound.style.setProperty('--x-angle','8deg');
@@ -101,6 +128,7 @@
     delete outbound.dataset.active;
     stage.classList.remove('projecting');
     returnButton.hidden = true;
+    restoreHome();
   }
   function retract() {
     if (!outbound.dataset.active) return;
@@ -116,6 +144,8 @@
   });
   buttons.forEach(b => b.addEventListener('click', () => launch(b.dataset.choice)));
   returnButton.addEventListener('click',retract);
+  backHome.addEventListener('click',retract);
+  document.getElementById('home-logo').addEventListener('click', () => { if (outbound.dataset.active) retract(); });
   document.addEventListener('keydown',e => {if(e.key === 'Escape') retract();});
   let angle = -15;
   let elevation = 9;
@@ -145,6 +175,5 @@
     cancelAnimationFrame(frame);
     paint(elevation,angle);
   });
-  const initial = document.body.dataset.initialProduct;
-  if (initial && products[initial]) select(initial);
+
 })();
