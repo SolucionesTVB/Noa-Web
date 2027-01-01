@@ -64,7 +64,7 @@
     const link = document.getElementById('product-link');
     link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer ' + product.title + '.');
     link.setAttribute('aria-label', 'Consultar por ' + product.title);
-    set('product-link-text','Consultar ' + product.title);
+    set('product-link-text','Consultar ' + product.title + ' por WhatsApp');
     if (!reduced.matches) {
       scene.classList.remove('change');
       void scene.offsetWidth;
@@ -104,6 +104,13 @@
     copies.forEach(item => { item.hidden = true; });
     hero.classList.remove('product-open');
     delete hero.dataset.activeProduct;
+    buttons.forEach(b => { b.setAttribute('aria-pressed','false'); b.classList.remove('active'); delete b.dataset.pending; });
+    set('product-heading','Soluciones NOA');
+    set('product-desc','Inteligencia aplicada al trabajo del asesor.');
+    const link = document.getElementById('product-link');
+    link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer sus soluciones.');
+    link.setAttribute('aria-label','Consultar a NOA por WhatsApp');
+    set('product-link-text','Consultar por WhatsApp');
     if (lastChoice && typeof lastChoice.focus === 'function') lastChoice.focus({preventScroll:true});
   }
   // One continuous foreground object; the copy and the backdrop are only updated after arrival.
@@ -146,6 +153,7 @@
   }
   function beginFlight(key) {
     phase = 'flying';
+    buttons.forEach(b => { if (b.dataset.choice === key) b.dataset.pending='true'; else delete b.dataset.pending; });
     // Prepare the chosen object deep in the same aperture. Do not swap the page yet.
     outbound.dataset.preview = key;
     delete outbound.dataset.active;
@@ -171,6 +179,7 @@
       returnButton.hidden = false;
       current = key;
       select(key);
+      buttons.forEach(b => { delete b.dataset.pending; });
       showProductCopy(key);
       phase = 'idle';
       processQueue();

@@ -218,3 +218,40 @@
 #motion-toggle[aria-pressed=false]{opacity:.7}
 @media(max-width:900px){.hero.product-open .experience,.hero.product-open .copy{grid-row:auto}}
 @media(max-width:600px){.stage-top>span{font-size:8px;letter-spacing:.06em}.stage-top{gap:4px}.stage-actions{gap:3px}#motion-toggle{font-size:9px;padding:5px 7px;min-height:30px}}
+
+/* UX pass: cool NOA palette, editorial hierarchy and five clearly readable products. */
+:root{--ink:#142b36;--paper:#f5f8f8;--muted:#52636c;--hair:#d9e3e5;--max:1320px}
+body{background:linear-gradient(145deg,#ffffff 0%,#f5f8f8 55%,#edf4f5 100%)}
+.top{background:#f9fbfb;border-color:#dce6e8}
+.logo{background:#071724}
+.hero h1 em{background-image:linear-gradient(105deg,#007a80,#087ca7 75%,#075e90)}
+.eyebrow{color:#345963;letter-spacing:.11em}
+.eyebrow span{background:#0da6a9;box-shadow:0 0 0 5px #ccebea}
+.main-action{background:#153543;box-shadow:0 5px 15px #15354317}
+.main-action:hover{background:#075769}
+.stage[data-product=cobros]{background:radial-gradient(ellipse at 52% 66%,#144e5475,transparent 61%),linear-gradient(145deg,#12343e,#0c1d29 78%);--stage-color:#67efd0;--stage-rgb:103,239,208}
+.hero{padding-bottom:38px}
+.inline-detail{padding-right:clamp(0px,1.2vw,20px)}
+.hero.product-open .copy h1{font-size:clamp(43px,5.55vw,79px);margin:26px 0 19px;line-height:1.01}
+.hero.product-open .intro{max-width:480px;font-size:clamp(17px,1.55vw,21px);line-height:1.62;margin-bottom:18px}
+.hero.product-open .detail-note{font-size:12px;line-height:1.5;max-width:410px;margin-top:8px;color:#61727a}
+.back-to-products{color:#31626d}
+.catalog-heading{margin:17px 2px 8px;font-size:12px;font-weight:730;color:#355561}
+.product-controls{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.product{grid-column:auto!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;background:#ffffffb0;border:1px solid #d3e0e3;border-radius:12px;padding:11px 9px;min-height:84px;font-size:11.5px;line-height:1.22;position:relative;overflow:hidden;color:#25424d}
+.product .mini-icon{display:grid;width:24px;height:24px;border:none;background:#e7f2f3;color:#2e6877;border-radius:6px;font-size:16px}
+.product small{font-size:10px;color:#536d77;line-height:1.15;margin-top:3px}
+.product:hover{border-color:#80b8b9;background:#eef8f7}
+.product.active,.product[data-pending=true]{border-color:#27979d;background:#e6f4f4;box-shadow:inset 0 0 0 1px #27979d}
+.product.active .mini-icon,.product[data-pending=true] .mini-icon{background:#cbe9e7;color:#096974}
+.product[data-pending=true]::after{content:"";width:6px;height:6px;background:#0d9fa5;position:absolute;right:9px;top:9px;border-radius:50%}
+.product-info{margin:11px 0 0;justify-content:flex-end}
+.product-info a{background:#0d5f70;border:0;border-radius:9px;color:white;padding:12px 16px;font-weight:700;font-size:12px;min-height:44px;text-align:left;gap:10px}
+.product-info a:hover,.product-info #product-link:hover{background:#104451;color:white}
+.footer{color:#526873;border-color:#d8e3e6}
+@media(max-width:1250px){.product-controls{grid-template-columns:repeat(6,minmax(0,1fr))}.product{grid-column:span 2!important;flex-direction:row;align-items:center;justify-content:flex-start;min-height:58px;padding:10px;gap:7px}.product:nth-child(n+4){grid-column:span 3!important}}
+@media(max-width:900px){.hero.product-open .copy h1{font-size:clamp(43px,8.5vw,72px)}.hero.product-open .intro{font-size:18px}.product-controls{grid-template-columns:repeat(5,minmax(0,1fr))}.product{grid-column:auto!important;flex-direction:column;align-items:flex-start;min-height:76px;gap:5px}.product:nth-child(n+4){grid-column:auto!important}}
+@media(max-width:600px){.hero{padding-bottom:25px}.hero.product-open .copy h1{font-size:clamp(40px,10vw,56px)}.hero.product-open .intro{font-size:16px}.product-controls{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.product{grid-column:span 2!important;flex-direction:row;gap:6px;align-items:center;min-height:60px;padding:9px 6px;font-size:11px}.product:nth-child(n+4){grid-column:span 3!important}.product .mini-icon{width:20px;height:20px;font-size:13px}.product small{font-size:9.5px}.product-info a{width:100%;justify-content:center}.catalog-heading{margin-top:15px}}
+@media(max-width:380px){.product .mini-icon{display:none}.product{padding-left:9px}}
+
+#catalogo{scroll-margin-top:20px}#catalogo:focus-visible{outline:2px solid #27979d;outline-offset:5px;border-radius:12px}
