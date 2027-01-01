@@ -58,29 +58,76 @@
       scene.classList.add('change');
     }
   }
-  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.choice)));
+  const immersive = document.getElementById('immersive');
+  const visual = document.getElementById('immersive-visual');
+  const originalParent = scene.parentNode;
+  const originalNext = scene.nextSibling;
+  const closeButton = document.getElementById('immersive-close');
+  let opener = null;
+  let flight = null;
+  function openProduct(key, button) {
+    const product = products[key];
+    if (!product) return;
+    select(key);
+    if (!immersive || typeof immersive.showModal !== 'function') return;
+    opener = button;
+    const from = scene.getBoundingClientRect();
+    immersive.dataset.product = key;
+    set('immersive-title', product.title);
+    set('immersive-desc', product.description);
+    document.getElementById('immersive-link').href = document.getElementById('product-link').href;
+    scene.classList.remove('change');
+    visual.appendChild(scene);
+    immersive.showModal();
+    const to = scene.getBoundingClientRect();
+    if (!reduced.matches && typeof visual.animate === 'function' && to.width > 0) {
+      const dx = from.left + from.width/2 - to.left - to.width/2;
+      const dy = from.top + from.height/2 - to.top - to.height/2;
+      const scale = Math.max(.25,Math.min(1,from.width / to.width));
+      flight = visual.animate([
+        {transform: 'translate('+dx+'px,'+dy+'px) scale('+scale+')', opacity: .95},
+        {transform: 'translate(0,0) scale(1.065)', opacity: 1, offset: .78},
+        {transform: 'translate(0,0) scale(1)', opacity: 1}
+      ], {duration: 850, easing: 'cubic-bezier(.2,.76,.18,1)', fill: 'none'});
+    }
+    closeButton.focus({preventScroll:true});
+  }
+  buttons.forEach(b => b.addEventListener('click', () => openProduct(b.dataset.choice,b)));
+  closeButton.addEventListener('click', () => immersive.close());
+  immersive.addEventListener('click', e => { if (e.target === immersive) immersive.close(); });
+  immersive.addEventListener('close', () => {
+    if (flight) { flight.cancel(); flight = null; }
+    originalParent.insertBefore(scene,originalNext);
+    if (opener) opener.focus({preventScroll:true});
+  });
   let angle = -15;
   let elevation = 9;
   const paint = (x,y) => {
     scene.style.setProperty('--rx', x + 'deg');
     scene.style.setProperty('--ry', y + 'deg');
   };
-  document.getElementById('rotate').addEventListener('click', () => {
+  function rotate() {
     angle = angle === -15 ? 18 : angle === 18 ? 0 : -15;
     elevation = angle === 0 ? 0 : 9;
     paint(elevation, angle);
-  });
+  }
+  document.getElementById('rotate').addEventListener('click',rotate);
+  document.getElementById('immersive-rotate').addEventListener('click',rotate);
   let frame = 0;
-  stage.addEventListener('pointermove', e => {
+  function tilt(e) {
     if (reduced.matches || !fine.matches || e.target.closest('button')) return;
-    const rect = stage.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientY - rect.top) / rect.height - .5;
     const y = (e.clientX - rect.left) / rect.width - .5;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => paint(elevation - x * 15, angle + y * 24));
-  });
-  stage.addEventListener('pointerleave', () => {
+  }
+  function resetTilt() {
     cancelAnimationFrame(frame);
     paint(elevation,angle);
-  });
+  }
+  for (const surface of [stage,visual]) {
+    surface.addEventListener('pointermove',tilt);
+    surface.addEventListener('pointerleave',resetTilt);
+  }
 })();
