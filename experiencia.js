@@ -52,6 +52,7 @@
     const link = document.getElementById('product-link');
     link.href = 'https://wa.me/50660457989?text=' + encodeURIComponent('Hola NOA, quiero conocer ' + product.title + '.');
     link.setAttribute('aria-label', 'Consultar por ' + product.title);
+    set('product-link-text','Consultar ' + product.title);
     if (!reduced.matches) {
       scene.classList.remove('change');
       void scene.offsetWidth;
