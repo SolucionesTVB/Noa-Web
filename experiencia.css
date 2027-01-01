@@ -79,3 +79,18 @@
 
 .outbound:not(.fly):not(.retract) .projectile{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.outbound .projectile{transition:none!important}}
+
+/* Fichas de producto proyectadas: lectura rápida sin tapar el objeto completo. */
+.object-label{left:14px;right:14px;bottom:-13px;padding:9px 13px 10px;text-align:left;background:linear-gradient(135deg,#fbfff8,#dcece0);transform:translate3d(0,0,24px) rotateX(-5deg)}
+.object-label>span{font-size:8.5px;letter-spacing:.09em}
+.object-label>strong{font-size:15.5px;margin-top:3px;line-height:1.18}
+.object-benefits{list-style:none;padding:6px 0 0;margin:6px 0 0;border-top:1px solid #244b3526;display:grid;gap:4px}
+.object-benefits li{display:grid;grid-template-columns:9px 1fr;align-items:center;gap:5px;color:#234b37;font-weight:650;font-size:9.1px;line-height:1.15}
+.object-benefits li::before{content:"";height:5px;width:5px;border-radius:50%;border:1px solid #2d7b54;background:#a5deab}
+.physical-file .object-label{background:linear-gradient(135deg,#faffff,#d9eef4);color:#173e4b}
+.physical-file .object-label>span,.physical-file .object-benefits li{color:#245669}
+.physical-file .object-benefits li::before{border-color:#23768c;background:#93d9e6}
+.physical-lead .object-label{background:linear-gradient(135deg,#fefbff,#e7e1f4);color:#352748}
+.physical-lead .object-label>span,.physical-lead .object-benefits li{color:#51426f}
+.physical-lead .object-benefits li::before{border-color:#6a4aa1;background:#c8b6ef}
+@media(max-width:600px){.object-label{bottom:-11px;left:12px;right:12px;padding:9px 12px}.object-benefits li{font-size:10.3px}.object-label>strong{font-size:16px}}

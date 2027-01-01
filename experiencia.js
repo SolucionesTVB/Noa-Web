@@ -3,7 +3,7 @@
   const products = {
     cobros: {
       title: 'Cobros Inteligentes', back: 'Cartera',
-      description: 'Organice pagos, recordatorios y pendientes de su cartera antes de que se conviertan en problemas.',
+      description: 'Controle su cartera, prepare avisos de vencimiento y dé seguimiento a los pagos.',
       outcome: 'Dinero protegido', icon: '✓',
       rows: [['Pagos pendientes','Priorizar cartera','Revisar'],['Recordatorio','Seguimiento oportuno','Preparar'],['Pago registrado','Control operativo','Listo']]
     },
