@@ -107,9 +107,14 @@
     if (lastChoice && typeof lastChoice.focus === 'function') lastChoice.focus({preventScroll:true});
   }
   let retractTimer = null;
-  function launch(key) {
-    if (!products[key]) return;
+  let emergeTimer = null;
+  let nextKey = null;
+  let returnRequested = false;
+  function beginLaunch(key) {
     clearTimeout(retractTimer);
+    clearTimeout(emergeTimer);
+    nextKey = null;
+    returnRequested = false;
     select(key);
     showProductCopy(key);
     outbound.classList.remove('fly','retract');
@@ -119,27 +124,59 @@
     stage.classList.add('projecting');
     returnButton.hidden = false;
     void projectile.offsetWidth;
-    if (!reduced.matches) outbound.classList.add('fly');
+    if (!reduced.matches) {
+      outbound.classList.add('fly');
+      emergeTimer = setTimeout(finishEmerge,1460);
+    }
+  }
+  function finishEmerge() {
+    clearTimeout(emergeTimer);
+    if (!outbound.classList.contains('fly')) return;
+    outbound.classList.remove('fly');
+    if (nextKey || returnRequested) beginRetract();
+  }
+  function beginRetract() {
+    if (!outbound.dataset.active || outbound.classList.contains('retract')) return;
+    clearTimeout(emergeTimer);
+    outbound.classList.remove('fly');
+    outbound.classList.add('retract');
+    if (reduced.matches) finishRetract();
+    else retractTimer = setTimeout(finishRetract,480);
+  }
+  function launch(key) {
+    if (!products[key]) return;
+    if (!outbound.dataset.active) {
+      beginLaunch(key);
+      return;
+    }
+    nextKey = key;
+    returnRequested = false;
+    if (!outbound.classList.contains('fly')) beginRetract();
   }
   function finishRetract() {
     clearTimeout(retractTimer);
-    if (!outbound.classList.contains('retract') && !reduced.matches) return;
+    if (!outbound.classList.contains('retract')) return;
     outbound.classList.remove('fly','retract');
     delete outbound.dataset.active;
+    if (nextKey) {
+      const key = nextKey;
+      beginLaunch(key);
+      return;
+    }
     stage.classList.remove('projecting');
     returnButton.hidden = true;
+    returnRequested = false;
     restoreHome();
   }
   function retract() {
     if (!outbound.dataset.active) return;
-    outbound.classList.remove('fly');
-    outbound.classList.add('retract');
-    if (reduced.matches) finishRetract();
-    else retractTimer = setTimeout(finishRetract,520);
+    nextKey = null;
+    returnRequested = true;
+    if (!outbound.classList.contains('fly')) beginRetract();
   }
   projectile.addEventListener('animationend', e => {
     if (e.target !== projectile) return;
-    if (e.animationName === 'emerge') outbound.classList.remove('fly');
+    if (e.animationName === 'emerge') finishEmerge();
     if (e.animationName === 'retract') finishRetract();
   });
   buttons.forEach(b => b.addEventListener('click', () => launch(b.dataset.choice)));
