@@ -898,8 +898,46 @@ a {
 }
 
 @media (max-width: 1020px) {
+  .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    gap: 8px 16px;
+    padding-block: 12px 6px;
+  }
+
   .nav-links {
-    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 4px;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 7px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .nav-links a.active::after {
+    bottom: 4px;
+    left: 7px;
+    right: 7px;
+  }
+
+  .site-header .button-small {
+    grid-row: 1;
+    grid-column: 2;
+    min-height: 44px;
+    white-space: nowrap;
   }
 
   .hero-layout,
@@ -939,11 +977,25 @@ a {
   }
 
   .site-header .button-small {
-    display: none;
+    padding-inline: 14px;
   }
 
   .nav {
-    min-height: 72px;
+    gap: 6px 10px;
+  }
+
+  .nav-links {
+    gap: 0 2px;
+  }
+
+  .nav-links a {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+
+  .nav-links a.active::after {
+    left: 5px;
+    right: 5px;
   }
 
   .brand-copy small {
@@ -2196,4 +2248,11 @@ a {
 .contact-actions .button-secondary:hover {
   border-color: rgba(10, 30, 54, 0.32);
   background: rgba(10, 30, 54, 0.04);
+}
+
+/* Indicador de foco para navegación por teclado. */
+.site-header a:focus-visible {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 3px;
+  border-radius: 5px;
 }
