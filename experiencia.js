@@ -112,6 +112,7 @@
     link.setAttribute('aria-label','Consultar a NOA por WhatsApp');
     set('product-link-text','Consultar por WhatsApp');
     if (lastChoice && typeof lastChoice.focus === 'function') lastChoice.focus({preventScroll:true});
+    if (!compact.matches) window.scrollTo({top:0,behavior:'instant'});
   }
   // One continuous foreground object; the copy and the backdrop are only updated after arrival.
   let phase = 'idle', queued = null, current = null, animation = null;
@@ -124,10 +125,21 @@
   function positions() {
     const w = stage.clientWidth, h = stage.clientHeight;
     const mobile = w < 470;
+    const center = stage.getBoundingClientRect().top + h/2;
+    const viewport = window.innerHeight;
+    // Keep projection inside the visible browser, without clipping its outward motion.
+    const safeY = (desired, scale) => {
+      const radius = 155*scale;
+      const low = 12 + radius - center;
+      const high = viewport - 12 - radius - center;
+      return low <= high ? Math.max(low, Math.min(desired, high)) : (viewport/2-center);
+    };
+    const peakScale = Math.min(mobile ? Math.min(1.55,w/235) : 2.05, Math.max(.85,(viewport-24)/310));
+    const endScale = Math.min(mobile ? Math.min(1.19,w/245) : 1.42, Math.max(.85,(viewport-24)/310));
     return {
-      near: pose(mobile ? 0 : -w*.10, mobile ? -h*.10 : -16, mobile ? .94 : 1.03, 4,-9),
-      peak: pose(mobile ? 0 : -w*.25, mobile ? -h*.23 : -h*.13, mobile ? Math.min(1.55,w/235) : 2.05, 1,-5),
-      end: pose(mobile ? 0 : -w*.17, mobile ? -h*.045 : -22, mobile ? Math.min(1.19,w/245) : 1.42, 8,-12)
+      near: pose(mobile ? 0 : -w*.10, safeY(mobile ? -h*.10 : -16,mobile ? .94 : 1.03), mobile ? .94 : 1.03, 4,-9),
+      peak: pose(mobile ? 0 : -w*.25, safeY(mobile ? -h*.23 : -h*.13,peakScale), peakScale, 1,-5),
+      end: pose(mobile ? 0 : -w*.17, safeY(mobile ? -h*.045 : -22,endScale), endScale, 8,-12)
     };
   }
   function place(value) { projectile.style.transform = value; }
@@ -161,6 +173,7 @@
     portal.classList.add('in-flight');
     place(resting());
     if (compact.matches) stage.scrollIntoView({block:'center',behavior:'instant'});
+    else if (window.scrollY > 0) window.scrollTo({top:0,behavior:'instant'});
     const p = positions();
     // The first 420ms deliberately show the object deep in the frame before it rushes forward.
     // Explicit Web Animations are initiated by the visitor, not by CSS/global animation settings.
@@ -181,6 +194,8 @@
       select(key);
       buttons.forEach(b => { delete b.dataset.pending; });
       showProductCopy(key);
+      if (!compact.matches) window.scrollTo({top:0,behavior:'instant'});
+      place(positions().end);
       phase = 'idle';
       processQueue();
     });
@@ -234,10 +249,10 @@
     elevation = angle === 0 ? 0 : 9;
     paint(elevation, angle);
     if (current && phase === 'idle') {
-      const w=stage.clientWidth, h=stage.clientHeight, mobile=w<470;
-      place(pose(mobile?0:-w*.17,mobile?-h*.045:-22,mobile?Math.min(1.19,w/245):1.42,elevation,angle));
+      place(positions().end.replace('rotateX(8deg) rotateY(-12deg)','rotateX('+elevation+'deg) rotateY('+angle+'deg)'));
     }
   });
+  window.addEventListener('resize', () => { if (current && phase === 'idle') place(positions().end); });
   let frame = 0;
   stage.addEventListener('pointermove', e => {
     if (reduced.matches || !fine.matches || e.target.closest('button')) return;
