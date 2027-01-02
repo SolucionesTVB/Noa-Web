@@ -340,3 +340,6 @@ body{background:linear-gradient(145deg,#ffffff 0%,#f5f8f8 55%,#edf4f5 100%)}
 }
 /* Keep the foreground information clear of the coins and other 3D elements. */
 .object-label{transform:translate3d(0,0,85px) rotateX(-5deg)}
+
+/* The catalog is adjacent to the introduction on desktop; keep this shortcut only on stacked/mobile layouts. */
+@media(min-width:901px){#home-copy .main-action{display:none}#home-copy .intro{margin-bottom:0}}
