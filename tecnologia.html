@@ -1,325 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
   <title>Tecnología | NOA</title>
-
-  <meta
-    name="description"
-    content="Tecnología NOA: inteligencia artificial, automatización e integración aplicadas a procesos reales del negocio de seguros."
-  >
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="/_vercel/insights/script.js"></script>
+  <meta name="description" content="NOA aplica inteligencia artificial, integración tecnológica y automatización a oportunidades reales del negocio asegurador.">
+  <link rel="stylesheet" href="experiencia.css?v=catalogo-06">
+  <style>
+.tech-page{min-height:100svh;display:flex;flex-direction:column}
+.tech-page main{flex:1;display:flex;align-items:center}
+.tech-page .nav nav [aria-current=page]{color:#086d82;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.tech-layout{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:clamp(32px,5.6vw,88px);align-items:center;padding-block:clamp(32px,5vh,66px)}
+.tech-copy{min-width:0}
+.tech-copy .eyebrow{margin:0 0 20px}
+.tech-copy h1{font-size:clamp(48px,5.5vw,80px);font-weight:760;line-height:1.01;letter-spacing:-.065em;margin:0 0 22px;max-width:690px}
+.tech-copy h1 em{font-style:normal;color:#087b91;display:inline-block}
+.tech-intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--muted);margin:0 0 23px;max-width:590px}
+.tech-detail{min-height:112px;padding:15px 0 0 20px;border-left:3px solid #12a7a9;max-width:560px}
+.tech-detail strong{font-size:20px;color:#183d4b;letter-spacing:-.02em}
+.tech-detail p{margin:7px 0 0;font-size:17px;line-height:1.5;color:#4f6470}
+.tech-detail.detail-in{animation:detail-in .35s ease-out both}
+@keyframes detail-in{from{opacity:.2;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
+.tech-contact{display:inline-flex;align-items:center;gap:15px;padding:13px 16px;margin-top:23px;border-radius:9px;background:#0d5f70;color:#fff;font-size:14px;font-weight:720;min-height:46px}
+.tech-contact:hover{background:#104451}
+.tech-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:27px;background:radial-gradient(ellipse at 52% 49%,#0b56616b 0%,transparent 64%),linear-gradient(145deg,#102e3c,#091b27 78%);box-shadow:0 22px 58px #102e3b35, inset 0 0 0 1px #2b718a45;color:#eaffff;padding:24px 27px 25px;min-width:0}
+.tech-stage::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#7ce8dc12 1px,transparent 1px),linear-gradient(90deg,#7ce8dc12 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);pointer-events:none}
+.tech-stage-header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}
+.tech-stage-header h2{font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:0;color:#e5f4f5}
+.tech-replay{background:transparent;border:1px solid #9ae4e54d;color:#d0f5f5;font-size:12px;border-radius:99px;padding:8px 11px;white-space:nowrap;min-height:38px}
+.tech-replay:hover{background:#53c7ca22}
+.tech-chain{list-style:none;padding:1px 0;margin:0;display:grid;gap:13px;position:relative;perspective:850px;transform-style:preserve-3d}
+.tech-chain::before{content:"";position:absolute;z-index:0;top:24px;bottom:24px;left:50%;width:2px;transform-origin:top;background:linear-gradient(#63dfe5,#7bf8c8);box-shadow:0 0 11px #80ffffa0}
+.tech-chain.reveal::before{animation:chain-connect 1.4s .12s cubic-bezier(.2,.7,.3,1) both}
+@keyframes chain-connect{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.tech-step{position:relative;display:flex;justify-content:center;transform-style:preserve-3d}
+.tech-chain.reveal .tech-step{animation:assemble .75s calc(var(--i)*.16s + .12s) cubic-bezier(.17,.72,.26,1) both}
+@keyframes assemble{from{opacity:0;transform:translate3d(0,-16px,-340px) rotateX(13deg)}55%{opacity:1}to{opacity:1;transform:translate3d(0,0,0) rotateX(0)}}
+.tech-slab{position:relative;display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:12px;width:88%;min-height:57px;padding:10px 15px;border:1px solid #80d6d075;border-radius:11px;color:#e1f6f4;background:linear-gradient(140deg,#285564,#12303e 82%);text-align:left;font-size:16px;font-weight:680;line-height:1.25;transform:translate3d(var(--shift),0,0) rotateX(7deg) rotateY(-3deg);transform-origin:center;box-shadow:0 5px 0 #071d27,0 10px 18px #020d1680,inset 0 1px 0 #b1fff522;transition:transform .28s cubic-bezier(.2,.7,.3,1),background .2s,border-color .2s,box-shadow .2s}
+.tech-slab:hover,.tech-slab.is-active{transform:translate3d(var(--shift),0,35px) rotateX(0) rotateY(0);border-color:#69ecda;background:linear-gradient(140deg,#235b6a,#144756 82%);box-shadow:0 5px 0 #0a3444,0 12px 26px #001620b0,0 0 20px #49dfd834,inset 0 1px 0 #b1fff555}
+.tech-icon{display:grid;place-items:center;width:35px;height:35px;font-size:22px;line-height:1;border:1px solid #7fd8d44a;background:#102c3c77;border-radius:8px;color:#89ede9}
+.tech-slab.is-active .tech-icon{background:#8deee2;color:#123846;box-shadow:0 0 10px #71fff345}
+.tech-step:last-child .tech-slab{border-color:#73e8ac99;background:linear-gradient(130deg,#195246,#143f42)}
+.tech-step:last-child .tech-icon{color:#a5f7c5}
+.tech-step:last-child .tech-slab.is-active .tech-icon{background:#a0f4bf;color:#133f40}
+.tech-chevron{font-size:19px;justify-self:end;color:#9effee}
+.tech-stage-note{font-size:12px;line-height:1.4;color:#b0d0d3;margin:22px 0 0;text-align:center}
+.tech-page .footer{margin-top:auto}
+@media(min-width:901px) and (max-height:850px){.tech-layout{padding-block:22px;gap:clamp(28px,4vw,64px)}.tech-copy h1{font-size:clamp(46px,5vw,65px);margin-bottom:18px}.tech-copy .eyebrow{margin-bottom:14px}.tech-intro{margin-bottom:18px}.tech-detail{min-height:104px}.tech-contact{margin-top:17px}.tech-stage{padding:19px 22px}.tech-stage-header{margin-bottom:14px}.tech-chain{gap:10px}.tech-slab{min-height:53px;padding:8px 13px}.tech-stage-note{margin-top:16px}}
+@media(max-width:900px){.tech-layout{grid-template-columns:1fr;gap:29px;padding:32px 0 38px}.tech-copy h1{font-size:clamp(44px,8.5vw,70px);max-width:660px}.tech-intro{max-width:630px}.tech-stage{max-width:720px;width:100%;margin:auto}.tech-detail{min-height:0}.tech-page main{display:block}}
+@media(max-width:600px){.tech-layout{padding-top:27px}.tech-copy h1{font-size:clamp(38px,10vw,54px);line-height:1.03;margin-bottom:18px}.tech-copy .eyebrow{margin-bottom:15px;font-size:11px}.tech-intro{font-size:17px}.tech-detail strong{font-size:18px}.tech-detail p{font-size:16px}.tech-stage{border-radius:19px;padding:15px 12px 17px}.tech-stage-header{gap:5px;margin:0 2px 15px}.tech-stage-header h2{font-size:14px}.tech-replay{font-size:11px;padding:7px 9px}.tech-chain{gap:11px}.tech-slab{width:91%;grid-template-columns:32px 1fr 14px;min-height:57px;gap:8px;font-size:14px;padding:9px 11px}.tech-icon{width:30px;height:30px;font-size:19px}.tech-chevron{font-size:15px}.tech-stage-note{font-size:11px;margin-top:18px}.tech-contact{margin-top:19px}}
+@media(prefers-reduced-motion:reduce){.tech-chain.reveal .tech-step,.tech-chain.reveal::before,.tech-detail.detail-in{animation:none!important}.tech-slab{transition:none!important}.tech-replay{display:none}}
+</style>
 </head>
-
-<body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html" aria-label="NOA Inicio">
-        <img class="brand-logo" src="assets/NOA_LOGO_OFICIAL_UNICO.png" width="595" height="222" alt="NOA">
-        <small class="brand-tagline">IA aplicada al negocio de seguros</small>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="servicios.html">Servicios</a>
-        <a class="active" aria-current="page" href="tecnologia.html">Tecnología</a>
-        <a href="nosotros.html">Sobre NOA</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-
-      <a
-        class="button button-small button-primary"
-        href="https://wa.me/50660457989?text=Hola%2C%20quiero%20conocer%20las%20soluciones%20de%20NOA."
-        target="_blank"
-        rel="noopener"
-      >
-        WhatsApp
-      </a>
+<body class="tech-page">
+  <header class="top" id="inicio">
+    <div class="shell nav">
+      <a id="home-logo" class="logo" href="index.html" aria-label="NOA, inicio"><img src="assets/NOA_LOGO_OFICIAL_UNICO.png" alt="NOA" width="595" height="222"></a>
+      <nav aria-label="Principal"><a href="index.html#catalogo">Productos</a><a href="tecnologia.html" aria-current="page">Tecnología</a><a href="nosotros.html">Sobre NOA</a></nav>
+      <a class="contact" href="https://wa.me/50660457989?text=Hola%20NOA%2C%20quiero%20conocer%20sus%20soluciones." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-
+  
   <main>
-    <section class="technology-hero">
-      <div class="container technology-hero-layout">
-        <div>
-          <span class="section-kicker section-kicker-light">
-            Tecnología NOA
-          </span>
-
-          <h1>
-            La tecnología trabaja detrás.
-            <em>El asesor sigue al frente.</em>
-          </h1>
-
-          <p>
-            Aplicamos inteligencia artificial, automatización e integración a
-            procesos reales del negocio de seguros. El objetivo no es agregar
-            complejidad, sino reducir carga operativa y mejorar la gestión.
-          </p>
+    <section class="shell tech-layout" aria-labelledby="tech-title">
+      <div class="tech-copy">
+        <p class="eyebrow"><span></span> TECNOLOGÍA NOA</p>
+        <h1 id="tech-title">La inteligencia artificial no es el destino.<br><em>Es el medio.</em></h1>
+        <p class="tech-intro">En NOA, la tecnología comienza con la comprensión del negocio asegurador. No utilizamos inteligencia artificial por tendencia, sino para convertir problemas reales en tiempo productivo.</p>
+        <div class="tech-detail" id="tech-detail" aria-live="polite">
+          <strong id="tech-detail-title">Entender el problema</strong>
+          <p id="tech-detail-copy">Primero comprendemos qué consume tiempo, qué genera errores y dónde se pierde control en la operación del asesor.</p>
         </div>
-
-        <div class="technology-system">
-          <div class="technology-system-top">
-            <span>Arquitectura aplicada</span>
-            <strong>Proceso → Inteligencia → Acción</strong>
-          </div>
-
-          <div class="technology-flow">
-            <div>
-              <span>01</span>
-              <strong>Información</strong>
-            </div>
-
-            <i>→</i>
-
-            <div>
-              <span>02</span>
-              <strong>Análisis</strong>
-            </div>
-
-            <i>→</i>
-
-            <div>
-              <span>03</span>
-              <strong>Seguimiento</strong>
-            </div>
-          </div>
-        </div>
+        <a class="tech-contact" href="https://wa.me/50660457989?text=Hola%20NOA%2C%20quiero%20evaluar%20una%20soluci%C3%B3n%20para%20mi%20operaci%C3%B3n%20de%20seguros." target="_blank" rel="noopener">Hablemos de su operación <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
-
-    <section class="section section-light">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">Cómo funciona</span>
-
-            <h2>
-              Tecnología útil, integrada al trabajo cotidiano.
-            </h2>
-          </div>
-
-          <p>
-            Cada componente cumple una función específica. Juntos permiten que la
-            operación sea más clara, medible y consistente.
-          </p>
+      <div class="tech-stage">
+        <div class="tech-stage-header">
+          <h2>Del problema al resultado</h2>
+          <button type="button" class="tech-replay" id="tech-replay">Repetir recorrido ↻</button>
         </div>
-
-        <div class="technology-grid">
-          <article class="technology-card">
-            <span class="technology-number">01</span>
-
-            <div class="technology-icon">◎</div>
-
-            <h3>Automatización inteligente</h3>
-
-            <p>
-              Ejecuta recordatorios, controles y acciones según reglas definidas,
-              sin depender de que alguien recuerde cada pendiente.
-            </p>
-
-            <ul>
-              <li>Alertas y vencimientos</li>
-              <li>Seguimientos programados</li>
-              <li>Reducción de tareas repetitivas</li>
-            </ul>
-          </article>
-
-          <article class="technology-card technology-card-featured">
-            <span class="technology-number">02</span>
-
-            <div class="technology-icon">✦</div>
-
-            <h3>Modelos de IA aplicados</h3>
-
-            <p>
-              Analizan información, identifican prioridades y apoyan decisiones
-              comerciales y operativas con mayor claridad.
-            </p>
-
-            <ul>
-              <li>Clasificación de oportunidades</li>
-              <li>Priorización de acciones</li>
-              <li>Generación de recomendaciones</li>
-            </ul>
-          </article>
-
-          <article class="technology-card">
-            <span class="technology-number">03</span>
-
-            <div class="technology-icon">↗</div>
-
-            <h3>Integración de canales</h3>
-
-            <p>
-              Conecta formularios, web, WhatsApp y sistemas de seguimiento para
-              que la información no quede dispersa.
-            </p>
-
-            <ul>
-              <li>Captura de información</li>
-              <li>Comunicación centralizada</li>
-              <li>Continuidad entre canales</li>
-            </ul>
-          </article>
-
-          <article class="technology-card">
-            <span class="technology-number">04</span>
-
-            <div class="technology-icon">□</div>
-
-            <h3>Trazabilidad operativa</h3>
-
-            <p>
-              Registra acciones, estados y resultados para que el asesor tenga una
-              visión clara de lo pendiente y lo resuelto.
-            </p>
-
-            <ul>
-              <li>Historial de acciones</li>
-              <li>Estados visibles</li>
-              <li>Control del proceso</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark">
-      <div class="container technology-principle-layout">
-        <div>
-          <span class="section-kicker section-kicker-light">
-            Principio de diseño
-          </span>
-
-          <h2>
-            La mejor tecnología es la que simplifica el trabajo.
-          </h2>
-
-          <p>
-            NOA evita soluciones recargadas y procesos difíciles de adoptar.
-            Diseñamos herramientas claras, enfocadas y alineadas con la forma real
-            en que trabajan los asesores y corredores de seguros.
-          </p>
-        </div>
-
-        <div class="technology-principles">
-          <article>
-            <span>01</span>
-            <strong>Simple de utilizar</strong>
-            <p>La operación debe entenderse sin manuales interminables.</p>
-          </article>
-
-          <article>
-            <span>02</span>
-            <strong>Adaptada al proceso</strong>
-            <p>La herramienta se ajusta al negocio, no al revés.</p>
-          </article>
-
-          <article>
-            <span>03</span>
-            <strong>Con información segura</strong>
-            <p>Accesos, trazabilidad y manejo responsable de los datos.</p>
-          </article>
-
-          <article>
-            <span>04</span>
-            <strong>Preparada para crecer</strong>
-            <p>La solución puede evolucionar conforme cambia la operación.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cta-section">
-      <div class="container">
-        <div class="cta-panel">
-          <div>
-            <span class="section-kicker">Aplicación real</span>
-
-            <h2>Veamos qué tecnología sí aporta valor a su operación.</h2>
-
-            <p>
-              No todo necesita inteligencia artificial. Primero identificamos el
-              problema y después definimos la herramienta correcta.
-            </p>
-          </div>
-
-          <a
-            class="button button-primary button-large"
-            href="https://wa.me/50660457989?text=Hola%2C%20quiero%20evaluar%20una%20soluci%C3%B3n%20tecnol%C3%B3gica%20para%20mi%20operaci%C3%B3n%20de%20seguros."
-            target="_blank"
-            rel="noopener"
-          >
-            Evaluar mi proceso
-          </a>
-        </div>
+        <ol class="tech-chain reveal" id="tech-chain">
+          <li class="tech-step" style="--i:0;--shift:0px">
+            <button type="button" class="tech-slab is-active" data-tech="identificar" aria-pressed="true" aria-controls="tech-detail">
+              <span class="tech-icon" aria-hidden="true">◎</span>
+              <span>Identificar necesidades reales</span>
+              <span class="tech-chevron" aria-hidden="true">↗</span>
+            </button>
+          </li>
+          <li class="tech-step" style="--i:1;--shift:-10px">
+            <button type="button" class="tech-slab" data-tech="disenar" aria-pressed="false" aria-controls="tech-detail">
+              <span class="tech-icon" aria-hidden="true">✦</span>
+              <span>Diseñar soluciones inteligentes</span>
+              <span class="tech-chevron" aria-hidden="true">↗</span>
+            </button>
+          </li>
+          <li class="tech-step" style="--i:2;--shift:8px">
+            <button type="button" class="tech-slab" data-tech="integrar" aria-pressed="false" aria-controls="tech-detail">
+              <span class="tech-icon" aria-hidden="true">↔</span>
+              <span>Integrar tecnologías</span>
+              <span class="tech-chevron" aria-hidden="true">↗</span>
+            </button>
+          </li>
+          <li class="tech-step" style="--i:3;--shift:-5px">
+            <button type="button" class="tech-slab" data-tech="automatizar" aria-pressed="false" aria-controls="tech-detail">
+              <span class="tech-icon" aria-hidden="true">⇢</span>
+              <span>Automatizar procesos</span>
+              <span class="tech-chevron" aria-hidden="true">↗</span>
+            </button>
+          </li>
+          <li class="tech-step" style="--i:4;--shift:3px">
+            <button type="button" class="tech-slab" data-tech="productividad" aria-pressed="false" aria-controls="tech-detail">
+              <span class="tech-icon" aria-hidden="true">✓</span>
+              <span>Transformar conocimiento en productividad</span>
+              <span class="tech-chevron" aria-hidden="true">↗</span>
+            </button>
+          </li>
+        </ol>
+        <p class="tech-stage-note">Seleccione cada etapa para conocer cómo trabajamos.</p>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-layout">
-      <div>
-        <a class="footer-brand" href="index.html" aria-label="NOA Inicio">
-          <img src="assets/NOA_LOGO_OFICIAL_UNICO.png" width="595" height="222" alt="NOA" loading="lazy">
-        </a>
-
-        <p>
-          Crecimiento profesional y personal para asesores de seguros.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="index.html">Inicio</a>
-        <a href="servicios.html">Servicios</a>
-        <a href="nosotros.html">Sobre NOA</a>
-        <a href="contacto.html">Contacto</a>
-      </div>
-
-      <div class="footer-contact">
-        <span>Costa Rica</span>
-        <a href="https://wa.me/50660457989">+506 6045 7989</a>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> NOA</span>
-      <span>Inteligencia aplicada al negocio de seguros.</span>
-    </div>
-  </footer>
+  <footer class="shell footer"><a href="index.html"><img src="assets/NOA_LOGO_OFICIAL_UNICO.png" alt="NOA" width="595" height="222"></a><span class="footer-message">No somos un software. Somos productividad inteligente.</span><a href="index.html#catalogo">Todas las soluciones</a><a href="tecnologia.html">Tecnología</a><a href="https://wa.me/50660457989">WhatsApp</a></footer>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-X2K3GN2WTT"
-  ></script>
-
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag(){
-      dataLayer.push(arguments);
+  (() => {
+    const steps = {"identificar":{"title":"Entender el problema","detail":"Primero comprendemos qué consume tiempo, qué genera errores y dónde se pierde control en la operación del asesor."},"disenar":{"title":"Diseñar la solución","detail":"Definimos una respuesta tecnológica alineada con el proceso real, sin imponer herramientas que agreguen complejidad."},"integrar":{"title":"Conectar la información","detail":"Conectamos los componentes necesarios para que los datos y las acciones tengan continuidad, con manejo responsable de la información."},"automatizar":{"title":"Reducir la rutina","detail":"Aplicamos automatización e inteligencia artificial a tareas repetitivas, manteniendo al asesor al frente de las decisiones."},"productividad":{"title":"Generar valor empresarial","detail":"El resultado que buscamos es tiempo liberado, una operación más clara y mayor capacidad para atender al cliente."}};
+    const buttons = [...document.querySelectorAll('[data-tech]')];
+    const detail = document.getElementById('tech-detail');
+    const chain = document.getElementById('tech-chain');
+    function select(key){
+      if(!steps[key]) return;
+      buttons.forEach(button => {
+        const selected = button.dataset.tech===key;
+        button.classList.toggle('is-active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+      });
+      document.getElementById('tech-detail-title').textContent=steps[key].title;
+      document.getElementById('tech-detail-copy').textContent=steps[key].detail;
+      detail.classList.remove('detail-in');
+      void detail.offsetWidth;
+      detail.classList.add('detail-in');
     }
-
-    gtag('js', new Date());
-    gtag('config', 'G-X2K3GN2WTT');
+    for(const button of buttons) button.addEventListener('click',()=>select(button.dataset.tech));
+    document.getElementById('tech-replay').addEventListener('click',()=>{
+      select('identificar');
+      chain.classList.remove('reveal');
+      void chain.offsetWidth;
+      chain.classList.add('reveal');
+    });
+    // Keep the existing analytics on the official domain only, not on review deployments.
+    if(['noacr.co.cr','www.noacr.co.cr'].includes(location.hostname)){
+      const insights=document.createElement('script');insights.defer=true;insights.src='/_vercel/insights/script.js';document.head.appendChild(insights);
+      window.dataLayer=window.dataLayer||[];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js',new Date());gtag('config','G-X2K3GN2WTT');
+      const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=G-X2K3GN2WTT';document.head.appendChild(tag);
+    }
+  })();
   </script>
 </body>
 </html>
